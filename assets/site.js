@@ -45,6 +45,15 @@
       }
     });
 
+    // Support phone (contact page).
+    if (S.support_phone) {
+      document.querySelectorAll("[data-phone]").forEach((el) => (el.hidden = false));
+      document.querySelectorAll("[data-phone-link]").forEach((a) => {
+        a.textContent = S.support_phone;
+        a.href = "tel:" + S.support_phone.replace(/\s/g, "");
+      });
+    }
+
     // Pricing toggle: lifetime / yearly.
     document.querySelectorAll(".toggle button").forEach((b) =>
       b.addEventListener("click", () => {
