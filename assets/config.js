@@ -1,0 +1,14 @@
+// Store settings for the website. Edit only this file.
+// Paste the Dodo Payments checkout links once the 4 products exist.
+// An empty link shows "Coming soon" instead of the Buy button.
+window.SITE = {
+  checkout: {
+    lifetime_1: "", // Lifetime, 1 PC, 15.99 USD
+    lifetime_3: "", // Lifetime, 3 PCs, 29.99 USD
+    yearly_1: "",   // Yearly, 1 PC, 7.99 USD
+    yearly_3: "",   // Yearly, 3 PCs, 11.99 USD
+  },
+  support_email: "", // e.g. support@yourdomain.com
+  downloads: "https://github.com/MrMinhLee/pc-cleaner-releases/releases/latest",
+  issues: "https://github.com/MrMinhLee/pc-cleaner-releases/issues",
+};
