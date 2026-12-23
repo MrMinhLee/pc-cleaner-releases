@@ -11,5 +11,7 @@ window.SITE = {
   support_email: "quangminh.gs@outlook.com",
   support_phone: "+84 904 599 787",
   downloads: "https://github.com/MrMinhLee/pc-cleaner-releases/releases/latest",
+  // Latest release info (public GitHub API) used for direct installer links.
+  api_latest: "https://api.github.com/repos/MrMinhLee/pc-cleaner-releases/releases/latest",
   issues: "https://github.com/MrMinhLee/pc-cleaner-releases/issues",
 };
