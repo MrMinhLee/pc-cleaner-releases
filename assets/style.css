@@ -92,3 +92,7 @@ a.dl-opt.rec{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
 .dl-arrow{color:var(--blue);font-weight:700}
 .dl-note{padding:6px 24px 22px;color:var(--muted);font-size:13px}
 .dl-note p{margin:6px 0 0}
+.dl-mac{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.dl-mac summary{cursor:pointer;font-weight:600;color:var(--text)}
+.dl-mac ol{margin:8px 0 4px;padding-left:20px}
+.dl-mac li{margin:4px 0}
