@@ -73,3 +73,22 @@ html[lang=vi] [data-l=en],html[lang=en] [data-l=vi]{display:none!important}
 [hidden]{display:none!important}
 nav.links a.btn{color:#fff}nav.links a.btn:hover{text-decoration:none}
 .doc{min-height:calc(100vh - 170px)}
+/* Download picker */
+dialog.dl{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:0 24px 80px rgba(20,23,31,.3);color:var(--text)}
+dialog.dl::backdrop{background:rgba(20,23,31,.45)}
+.dl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 6px}
+.dl-head h3{margin:0;font-size:20px}
+.dl-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.dl-x{border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px}
+.dl-list{padding:12px 24px 8px;display:grid;gap:10px}
+a.dl-opt{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text)}
+a.dl-opt:hover{border-color:var(--blue);background:var(--soft);text-decoration:none}
+a.dl-opt.rec{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.dl-ico{width:36px;height:36px;flex:none;color:var(--blue)}
+.dl-opt .t{font-weight:600}
+.dl-opt .m{color:var(--muted);font-size:13px}
+.dl-opt .grow{flex:1}
+.dl-tag{font-size:12px;font-weight:600;color:var(--blue);background:var(--soft);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.dl-arrow{color:var(--blue);font-weight:700}
+.dl-note{padding:6px 24px 22px;color:var(--muted);font-size:13px}
+.dl-note p{margin:6px 0 0}
