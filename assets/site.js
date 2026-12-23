@@ -40,7 +40,24 @@
     loading: { en: "Loading the latest version…", vi: "Đang lấy phiên bản mới nhất…" },
     version: { en: "Version", vi: "Phiên bản" },
     win: { en: "Windows: if SmartScreen appears, click “More info” → “Run anyway”.", vi: "Windows: nếu SmartScreen hiện ra, bấm “Thông tin thêm” (More info) → “Vẫn chạy” (Run anyway)." },
-    mac: { en: "macOS: open the .dmg, drag PC Cleaner to Applications, then right-click the app → Open the first time.", vi: "macOS: mở file .dmg, kéo PC Cleaner vào Applications, lần đầu bấm chuột phải vào app → Mở." },
+    mac: { en: "First launch on macOS", vi: "Mở lần đầu trên macOS" },
+    macSteps: {
+      en: [
+        "Open the .dmg file and drag PC Cleaner into Applications.",
+        "Open PC Cleaner. If macOS says “PC Cleaner.app” Not Opened, click Done (not Move to Trash).",
+        "Open Apple menu → System Settings → Privacy & Security.",
+        "Scroll down to Security and click Open Anyway next to PC Cleaner. The button shows for about an hour after you try to open the app.",
+        "Click Open Anyway again and enter your Mac password. You only need to do this once.",
+      ],
+      vi: [
+        "Mở file .dmg, kéo PC Cleaner vào thư mục Applications.",
+        "Mở PC Cleaner. Nếu macOS báo “PC Cleaner.app” chưa được mở, bấm Xong (đừng bấm Chuyển vào Thùng rác).",
+        "Mở menu Apple → Cài đặt hệ thống → Quyền riêng tư & Bảo mật.",
+        "Kéo xuống mục Bảo mật, bấm Vẫn mở cạnh dòng về PC Cleaner. Nút này hiện trong khoảng một giờ sau khi bạn thử mở app.",
+        "Bấm Vẫn mở lần nữa rồi nhập mật khẩu máy Mac. Chỉ cần làm một lần.",
+      ],
+    },
+    macWhy: { en: "macOS shows this for apps from outside the App Store that are not yet notarized by Apple. It does not mean the app is harmful.", vi: "macOS hiện thông báo này với ứng dụng ngoài App Store chưa được Apple xác thực, không có nghĩa là ứng dụng có hại." },
     all: { en: "All versions", vi: "Tất cả phiên bản" },
   };
   const L = (o) => o[document.documentElement.lang === "vi" ? "vi" : "en"];
@@ -89,7 +106,10 @@
       const ver = info ? L(TXT.version) + " " + esc(info.version) : failed ? "" : esc(L(TXT.loading));
       d.innerHTML = '<div class="dl-head"><div><h3>' + esc(L(TXT.title)) + "</h3><p>" + (ver ? ver + " · " : "") + esc(L(TXT.sub)) + '</p></div><button class="dl-x" aria-label="Close">×</button></div>' +
         '<div class="dl-list">' + rows + "</div>" +
-        '<div class="dl-note"><p>' + esc(L(TXT.win)) + "</p><p>" + esc(L(TXT.mac)) + '</p><p><a href="' + esc(S.downloads.replace(/\/latest$/, "")) + '" target="_blank" rel="noopener">' + esc(L(TXT.all)) + "</a></p></div>";
+        '<div class="dl-note"><p>' + esc(L(TXT.win)) + "</p>" +
+        '<details class="dl-mac"' + (rec === "mac" ? " open" : "") + "><summary>" + esc(L(TXT.mac)) + "</summary><ol>" +
+        L(TXT.macSteps).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ol><p>" + esc(L(TXT.macWhy)) + "</p></details>" +
+        '<p><a href="' + esc(S.downloads.replace(/\/latest$/, "")) + '" target="_blank" rel="noopener">' + esc(L(TXT.all)) + "</a></p></div>";
       d.querySelector(".dl-x").addEventListener("click", () => d.close());
     };
     render(latest, false);
