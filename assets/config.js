@@ -8,7 +8,8 @@ window.SITE = {
     yearly_1: "",   // Yearly, 1 PC, 7.99 USD
     yearly_3: "",   // Yearly, 3 PCs, 11.99 USD
   },
-  support_email: "quangminh.gs@outlook.com",
+  support_email: "support-pc@digibox.io.vn", // Software support, orders, refunds
+  contact_email: "contact@digibox.io.vn",    // General contact, privacy, terms
   support_phone: "+84 904 599 787",
   downloads: "https://github.com/MrMinhLee/pc-cleaner-releases/releases/latest",
   // Latest release info (public GitHub API) used for direct installer links.

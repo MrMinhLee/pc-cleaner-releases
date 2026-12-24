@@ -141,11 +141,13 @@
       });
     });
 
-    // Contact: support email when set, otherwise GitHub issues.
+    // Contact: support email (or the general one for data-inbox="general")
+    // when set, otherwise GitHub issues.
     document.querySelectorAll("[data-contact]").forEach((el) => {
-      if (S.support_email) {
-        el.href = "mailto:" + S.support_email;
-        if (el.dataset.contact === "text") el.textContent = S.support_email;
+      const email = (el.dataset.inbox === "general" && S.contact_email) || S.support_email;
+      if (email) {
+        el.href = "mailto:" + email;
+        if (el.dataset.contact === "text") el.textContent = email;
       } else {
         el.href = S.issues;
         if (el.dataset.contact === "text") el.textContent = S.issues.replace("https://", "");
