@@ -1,12 +1,12 @@
 // Store settings for the website. Edit only this file.
-// Paste the Dodo Payments checkout links once the 4 products exist.
+// Dodo Payments checkout links (live mode), one per product.
 // An empty link shows "Coming soon" instead of the Buy button.
 window.SITE = {
   checkout: {
-    lifetime_1: "", // Lifetime, 1 PC, 15.99 USD
-    lifetime_3: "", // Lifetime, 3 PCs, 29.99 USD
-    yearly_1: "",   // Yearly, 1 PC, 7.99 USD
-    yearly_3: "",   // Yearly, 3 PCs, 11.99 USD
+    lifetime_1: "https://checkout.dodopayments.com/buy/pdt_0Nud1UHqh8P2RR5GqpgqF", // Lifetime, 1 PC, 15.99 USD
+    lifetime_3: "https://checkout.dodopayments.com/buy/pdt_0Nud1emMGRLXPAlvrlteb", // Lifetime, 3 PCs, 29.99 USD
+    yearly_1: "https://checkout.dodopayments.com/buy/pdt_0Nud0NAcgD1SgL7HMfwSu",   // Yearly, 1 PC, 7.99 USD
+    yearly_3: "https://checkout.dodopayments.com/buy/pdt_0Nud1A3AccQZ6dKgxhwvG",   // Yearly, 3 PCs, 11.99 USD
   },
   support_email: "quangminh.gs@outlook.com",
   support_phone: "+84 904 599 787",
