@@ -4,3 +4,4 @@
 [data-id]{scroll-margin-top:80px}
 .brand{white-space:nowrap}
 @media(max-width:600px){.plans.two{grid-template-columns:1fr}.brand{font-size:16px}nav.links a[href$="#pricing"]{display:none}}
+#download .dl-list,#download .dl-note{max-width:620px;margin:0 auto}
