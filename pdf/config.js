@@ -3,7 +3,7 @@
 window.SITE = {
   checkout: {
     lifetime: "", // Dodo Payments checkout link: Pro Lifetime, 1 user on 1 computer, 14.99 USD
-    download: "", // Installer download link
+    download: "#download", // Installer list on the page
   },
   support_email: "contact@digibox.io.vn",
 };
