@@ -1,13 +1,17 @@
 // Language switch (English default) and store wiring from config.js.
 (function () {
   const KEY = "pcc-lang";
-  const saved = localStorage.getItem(KEY);
+  // Storage can be blocked (private mode, embedded view); the page must still work.
+  const store = (area, k, v) => {
+    try { return v === undefined ? window[area].getItem(k) : window[area].setItem(k, v); } catch (e) { return null; }
+  };
+  const saved = store("localStorage", KEY);
   const lang = saved || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
   document.documentElement.lang = lang;
 
   function applyLang(l) {
     document.documentElement.lang = l;
-    localStorage.setItem(KEY, l);
+    store("localStorage", KEY, l);
     document.querySelectorAll("img[data-src-en]").forEach((img) => {
       img.src = img.dataset["src" + (l === "vi" ? "Vi" : "En")];
     });
@@ -73,13 +77,13 @@
 
   async function loadLatest(S) {
     if (latest) return latest;
-    const cached = sessionStorage.getItem("pcc-latest");
+    const cached = store("sessionStorage", "pcc-latest");
     if (cached) return (latest = JSON.parse(cached));
     const res = await fetch(S.api_latest, { headers: { Accept: "application/vnd.github+json" } });
     if (!res.ok) throw new Error(res.status);
     const r = await res.json();
     latest = { version: (r.tag_name || "").replace(/^v/, ""), assets: (r.assets || []).map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size })) };
-    sessionStorage.setItem("pcc-latest", JSON.stringify(latest));
+    store("sessionStorage", "pcc-latest", JSON.stringify(latest));
     return latest;
   }
 
