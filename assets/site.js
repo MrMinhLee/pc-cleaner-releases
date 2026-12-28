@@ -127,7 +127,7 @@
     const sel = document.getElementById("lang");
     if (sel) sel.addEventListener("change", () => applyLang(sel.value));
 
-    // Buy buttons: a link when configured, otherwise "Coming soon".
+    // Buy buttons: a link when configured, otherwise the "checkout is being set up" note.
     document.querySelectorAll("[data-buy]").forEach((box) => {
       const url = (S.checkout || {})[box.dataset.buy];
       box.querySelector(".btn").hidden = !url;
