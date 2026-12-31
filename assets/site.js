@@ -128,12 +128,47 @@
     if (sel) sel.addEventListener("change", () => applyLang(sel.value));
 
     // Buy buttons: a link when configured, otherwise the "checkout is being set up" note.
+    // Vietnamese visitors also get a QR button and VND prices once pay-config.js has the order server.
+    const pay = window.PAY || {};
+    const root = document.querySelector("link[rel=stylesheet]").getAttribute("href").replace("assets/style.css", "");
     document.querySelectorAll("[data-buy]").forEach((box) => {
       const url = (S.checkout || {})[box.dataset.buy];
-      box.querySelector(".btn").hidden = !url;
-      box.querySelector(".soon").hidden = !!url;
-      if (url) box.querySelector(".btn").href = url;
+      const card = box.querySelector(".btn");
+      const soon = box.querySelector(".soon");
+      card.hidden = !url;
+      soon.hidden = !!url;
+      if (url) card.href = url;
+      if (!pay.api) return;
+      soon.dataset.l = "en";
+      const qr = document.createElement("a");
+      qr.className = "btn";
+      qr.dataset.l = "vi";
+      qr.href = `${root}pay.html?p=${box.dataset.product}`;
+      qr.textContent = "Mua bằng mã QR";
+      card.before(qr);
+      if (!url) return;
+      card.dataset.l = "en";
+      const other = document.createElement("a");
+      other.className = "other";
+      other.dataset.l = "vi";
+      other.href = url;
+      other.textContent = "Trả bằng thẻ quốc tế";
+      card.after(other);
     });
+    if (pay.api) {
+      document.querySelectorAll("[data-vn]").forEach((el) => (el.hidden = false));
+      document.querySelectorAll("[data-usd]").forEach((el) => (el.dataset.l = "en"));
+      document.querySelectorAll("[data-vnd]").forEach((el) => {
+        const usd = el.textContent;
+        el.textContent = "";
+        for (const [l, text] of [["en", usd], ["vi", pay.prices[el.dataset.vnd].toLocaleString("vi-VN") + " đ"]]) {
+          const span = document.createElement("span");
+          span.dataset.l = l;
+          span.textContent = text;
+          el.append(span);
+        }
+      });
+    }
 
     // Download links: open a picker with direct installer downloads.
     document.querySelectorAll("[data-download]").forEach((a) => {

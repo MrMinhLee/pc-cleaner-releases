@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Thanh toán bằng mã QR | DigiBox</title>
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/pay-config.js"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/pay.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd02e" d="M17 2 31 9.5 17 17 3 9.5z"/><path fill="#0d53e0" d="M3 9.5 17 17v15L3 24.5z"/><path fill="#5b93ff" d="M31 9.5 17 17v15l14-7.5z"/></svg>DigiBox</a>
+  </div>
+</header>
+<main class="wrap pay">
+  <h1 id="title">Thanh toán bằng mã QR</h1>
+  <p id="message" role="status">Đang tải…</p>
+
+  <form id="form" hidden>
+    <p class="sum"><span id="f-name"></span><b id="f-price"></b></p>
+    <label for="email">Email của anh chị</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+    <p class="hint">Dùng để tra đơn khi cần hỗ trợ hoặc hoàn tiền.</p>
+    <button class="btn" type="submit">Tạo mã QR</button>
+    <p class="hint">Khi mua, anh chị đồng ý với <a id="terms" href="terms.html">điều khoản</a> và <a id="refund" href="refund.html">chính sách hoàn tiền trong 14 ngày</a>.</p>
+  </form>
+
+  <section id="order" hidden>
+    <div class="qr" id="qr"></div>
+    <div>
+      <p>Mở ứng dụng ngân hàng hoặc ví MoMo, quét mã rồi xác nhận. Số tiền và nội dung đã điền sẵn.</p>
+      <dl>
+        <div><dt>Sản phẩm</dt><dd id="o-name"></dd></div>
+        <div><dt>Số tiền</dt><dd><b id="o-amount"></b><button type="button" data-copy="o-amount">Chép</button></dd></div>
+        <div><dt>Nội dung</dt><dd><b id="o-memo"></b><button type="button" data-copy="o-memo">Chép</button></dd></div>
+        <div><dt>Ngân hàng</dt><dd id="o-bank"></dd></div>
+        <div><dt>Số tài khoản</dt><dd><b id="o-account"></b><button type="button" data-copy="o-account">Chép</button></dd></div>
+        <div><dt>Người nhận</dt><dd id="o-owner"></dd></div>
+      </dl>
+      <p class="hint">Nếu tự nhập, giữ nguyên nội dung chuyển khoản để hệ thống nhận ra đơn.</p>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <p id="d-name"></p>
+    <p class="keybox"><b id="d-key"></b><button type="button" data-copy="d-key">Chép key</button></p>
+    <p id="d-how"></p>
+    <p id="d-expires" hidden></p>
+    <p class="hint">Hãy lưu key lại. Trang này không gửi email, nhưng anh chị có thể mở lại đường link này bất cứ lúc nào để xem key.</p>
+  </section>
+
+  <p class="hint" id="help">Cần hỗ trợ: <a href="mailto:contact@digibox.io.vn">contact@digibox.io.vn</a><span id="help-code"></span></p>
+</main>
+</body>
+</html>
