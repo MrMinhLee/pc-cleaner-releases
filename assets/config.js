@@ -1,6 +1,6 @@
 // Store settings for the website. Edit only this file.
-// Paste the Dodo Payments checkout links once the 4 products exist.
-// An empty link shows "Coming soon" instead of the Buy button.
+// Paste the card checkout links once the 4 products exist at the payment provider.
+// An empty link shows a "checkout is being set up" note instead of the Buy button.
 window.SITE = {
   checkout: {
     lifetime_1: "", // Lifetime, 1 PC, 15.99 USD

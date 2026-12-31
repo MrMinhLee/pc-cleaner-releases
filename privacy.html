@@ -15,6 +15,7 @@
     <a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd02e" d="M17 2 31 9.5 17 17 3 9.5z"/><path fill="#0d53e0" d="M3 9.5 17 17v15L3 24.5z"/><path fill="#5b93ff" d="M31 9.5 17 17v15l14-7.5z"/></svg>DigiBox</a>
     <nav class="links" aria-label="Main">
       <a href="./#pc-cleaner">PC Cleaner</a>
+      <a href="pdf/">PDF Compressor Pro</a>
       <a href="./#pricing"><span data-l="en">Pricing</span><span data-l="vi">Bảng giá</span></a>
       <a href="./#faq"><span data-l="en">FAQ</span><span data-l="vi">Hỏi đáp</span></a>
       <a href="contact.html"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></a>
@@ -34,12 +35,13 @@
 <h2>What the app sends over the internet</h2>
 <ul>
 <li><b>App update check:</b> the app downloads a small file from GitHub Releases to see if a new version exists. GitHub may log your IP address as with any download.</li>
-<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key, a device label (your computer name and operating system) and a one-way hash of your computer's identifier to our license server. The server runs on Cloudflare, checks the key with Dodo Payments, which issued it, and returns a signed license for that computer. Our server does not store this data. Dodo Payments keeps the device label so you can see and limit which computers use your license. Cloudflare may log your IP address.</li>
+<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key, a device label (your computer name and operating system) and a one-way hash of your computer's identifier to our license server on Cloudflare. The server checks the key with the service that issued it (our payment provider, or our own order server for keys starting with VN-) and returns a signed license for that computer. The license server does not store this data. The service that issued the key keeps the device label so you can see and limit which computers use your license. Cloudflare may log your IP address.</li>
 <li><b>Software update scan (Pro):</b> the app asks the built-in package tools of your system (winget, Windows Update, Homebrew or macOS Software Update) to check for newer versions. Those tools contact their own servers.</li>
 </ul>
 <p>The app has no analytics, no advertising and no tracking.</p>
 <h2>Purchases</h2>
-<p>Orders are processed by Dodo Payments, our Merchant of Record. Dodo collects your name, email address, billing country and payment details to process the payment, calculate taxes and send your license key. We receive your email address and order details so we can provide support. We never see or store your full card number. See the <a href="https://dodopayments.com/privacy-policy" rel="noopener">Dodo Payments privacy policy</a>.</p>
+<p><b>Card and international orders.</b> The payment provider named at checkout collects your name, email address, billing country and payment details to process the payment, calculate taxes and send your license key. We receive your email address and order details so we can provide support. We never see or store your full card number.</p>
+<p><b>Bank transfer in Vietnam (QR code).</b> We store your email address, the plan, the amount, the transfer message and the bank reference of the payment, and which computers use the key. SePay, the service that tells us a transfer has arrived, processes the transaction details from our bank account. Our order server runs on Cloudflare. The link to your order is saved in your browser so you can open it again.</p>
 <h2>This website</h2>
 <p>This website is hosted on GitHub Pages and uses no cookies and no analytics. Your language choice is stored in your browser only. GitHub may keep standard server logs.</p>
 <h2>Your rights</h2>
@@ -55,12 +57,13 @@
 <h2>Những gì ứng dụng gửi qua internet</h2>
 <ul>
 <li><b>Kiểm tra bản cập nhật:</b> ứng dụng tải một file nhỏ từ GitHub Releases để xem có bản mới không. GitHub có thể ghi lại địa chỉ IP như với mọi lượt tải.</li>
-<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key, tên thiết bị (tên máy và hệ điều hành) và mã nhận dạng máy đã băm một chiều tới máy chủ giấy phép của chúng tôi. Máy chủ chạy trên Cloudflare, kiểm tra key với Dodo Payments, nơi phát hành key, rồi trả về giấy phép có chữ ký cho máy đó. Máy chủ của chúng tôi không lưu các dữ liệu này. Dodo Payments giữ tên thiết bị để anh chị biết và giới hạn những máy đang dùng key. Cloudflare có thể ghi lại địa chỉ IP.</li>
+<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key, tên thiết bị (tên máy và hệ điều hành) và mã nhận dạng máy đã băm một chiều tới máy chủ giấy phép của chúng tôi trên Cloudflare. Máy chủ này kiểm tra key với nơi phát hành (đơn vị thanh toán, hoặc máy chủ đơn hàng của chúng tôi với key bắt đầu bằng VN-) rồi trả về giấy phép có chữ ký cho máy đó. Máy chủ giấy phép không lưu các dữ liệu này. Nơi phát hành key giữ tên thiết bị để anh chị biết và giới hạn những máy đang dùng key. Cloudflare có thể ghi lại địa chỉ IP.</li>
 <li><b>Quét cập nhật phần mềm (Pro):</b> ứng dụng nhờ công cụ có sẵn của hệ điều hành (winget, Windows Update, Homebrew hoặc macOS Software Update) kiểm tra bản mới. Các công cụ này kết nối tới máy chủ của chính chúng.</li>
 </ul>
 <p>Ứng dụng không có thống kê sử dụng, không quảng cáo, không theo dõi.</p>
 <h2>Mua hàng</h2>
-<p>Đơn hàng do Dodo Payments xử lý với vai trò đơn vị bán hàng chính thức (Merchant of Record). Dodo thu tên, email, quốc gia thanh toán và thông tin thanh toán để xử lý giao dịch, tính thuế và gửi key. Chúng tôi nhận email và thông tin đơn hàng để hỗ trợ khách hàng, không bao giờ thấy hay lưu số thẻ đầy đủ. Xem <a href="https://dodopayments.com/privacy-policy" rel="noopener">chính sách quyền riêng tư của Dodo Payments</a>.</p>
+<p><b>Đơn trả bằng thẻ và đơn quốc tế.</b> Đơn vị thanh toán ghi ở trang thanh toán thu tên, email, quốc gia thanh toán và thông tin thanh toán để xử lý giao dịch, tính thuế và gửi key. Chúng tôi nhận email và thông tin đơn hàng để hỗ trợ khách hàng, không bao giờ thấy hay lưu số thẻ đầy đủ.</p>
+<p><b>Chuyển khoản trong nước (mã QR).</b> Chúng tôi lưu email, gói đã mua, số tiền, nội dung chuyển khoản, mã giao dịch ngân hàng và những máy đang dùng key. SePay, dịch vụ báo cho chúng tôi biết tiền đã về, xử lý thông tin giao dịch của tài khoản nhận tiền. Máy chủ đơn hàng chạy trên Cloudflare. Đường link của đơn được lưu trong trình duyệt để anh chị mở lại.</p>
 <h2>Website này</h2>
 <p>Website chạy trên GitHub Pages, không dùng cookie và không dùng công cụ thống kê. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của anh chị. GitHub có thể lưu nhật ký máy chủ thông thường.</p>
 <h2>Quyền của anh chị</h2>
@@ -75,18 +78,25 @@
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd02e" d="M17 2 31 9.5 17 17 3 9.5z"/><path fill="#0d53e0" d="M3 9.5 17 17v15L3 24.5z"/><path fill="#5b93ff" d="M31 9.5 17 17v15l14-7.5z"/></svg>DigiBox</a>
-        <p><span data-l="en">The maker of PC Cleaner. Free to download, pay only if you need Pro.</span><span data-l="vi">Nhà phát triển PC Cleaner. Tải miễn phí, chỉ trả tiền khi cần bản Pro.</span></p></div>
+        <p><span data-l="en">Small, useful software for Windows and Mac. Free to download, pay only if you need Pro.</span><span data-l="vi">Phần mềm nhỏ gọn cho Windows và Mac. Tải miễn phí, chỉ trả tiền khi cần bản Pro.</span></p></div>
       <div><h3>PC Cleaner</h3><ul>
         <li><a href="./#features"><span data-l="en">Features</span><span data-l="vi">Tính năng</span></a></li>
         <li><a href="./#pricing"><span data-l="en">Pricing</span><span data-l="vi">Bảng giá</span></a></li>
         <li><a href="terms.html"><span data-l="en">Terms</span><span data-l="vi">Điều khoản</span></a></li>
         <li><a href="privacy.html"><span data-l="en">Privacy</span><span data-l="vi">Quyền riêng tư</span></a></li>
         <li><a href="refund.html"><span data-l="en">Refunds</span><span data-l="vi">Hoàn tiền</span></a></li></ul></div>
+      <div><h3>PDF Compressor Pro</h3><ul>
+        <li><a href="pdf/#features"><span data-l="en">Features</span><span data-l="vi">Tính năng</span></a></li>
+        <li><a href="pdf/#pricing"><span data-l="en">Pricing</span><span data-l="vi">Bảng giá</span></a></li>
+        <li><a href="pdf/legal.html#terms"><span data-l="en">Terms</span><span data-l="vi">Điều khoản</span></a></li>
+        <li><a href="pdf/legal.html#privacy"><span data-l="en">Privacy</span><span data-l="vi">Quyền riêng tư</span></a></li>
+        <li><a href="pdf/legal.html#refund"><span data-l="en">Refunds</span><span data-l="vi">Hoàn tiền</span></a></li></ul></div>
       <div><h3><span data-l="en">Support</span><span data-l="vi">Hỗ trợ</span></h3><ul>
-        <li><a href="mailto:support-pc@digibox.io.vn">support-pc@digibox.io.vn</a></li>
+        <li>PC Cleaner<br><a href="mailto:support-pc@digibox.io.vn">support-pc@digibox.io.vn</a></li>
+        <li>PDF Compressor Pro<br><a href="mailto:contact@digibox.io.vn">contact@digibox.io.vn</a></li>
         <li><a href="contact.html"><span data-l="en">Contact and support</span><span data-l="vi">Liên hệ và hỗ trợ</span></a></li></ul></div>
     </div>
-    <div class="end"><span>© <span id="year"></span> DigiBox · PC Cleaner</span><span><span data-l="en">Payments handled by Dodo Payments, our Merchant of Record</span><span data-l="vi">Thanh toán do Dodo Payments (Merchant of Record) xử lý</span></span></div>
+    <div class="end"><span>© <span id="year"></span> DigiBox · PC Cleaner · PDF Compressor Pro</span></div>
   </div>
 </footer>
 </body>
