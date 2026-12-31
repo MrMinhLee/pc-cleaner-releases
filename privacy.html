@@ -27,14 +27,14 @@
 <main>
 <div class="wrap docs"><aside><b>PC Cleaner</b><a href="terms.html"><span data-l="en">Terms</span><span data-l="vi">Điều khoản</span></a><a href="privacy.html" aria-current=page><span data-l="en">Privacy</span><span data-l="vi">Quyền riêng tư</span></a><a href="refund.html"><span data-l="en">Refunds</span><span data-l="vi">Hoàn tiền</span></a><a href="contact.html"><span data-l="en">Contact</span><span data-l="vi">Liên hệ</span></a></aside><div class="doc">
 <div data-l="en">
-<h1>Privacy Policy</h1><div class="date">Last updated: December 22, 2026</div>
+<h1>Privacy Policy</h1><div class="date">Last updated: December 31, 2026</div>
 <p>PC Cleaner is built to clean your computer, not to collect data from it. This policy explains the little information the app and this website handle.</p>
 <h2>What stays on your computer</h2>
 <p>Scanning, cleaning, disk analysis, duplicate search, Registry cleaning and uninstall all run locally. File names, file contents, the list of installed apps and scan results never leave your computer.</p>
 <h2>What the app sends over the internet</h2>
 <ul>
 <li><b>App update check:</b> the app downloads a small file from GitHub Releases to see if a new version exists. GitHub may log your IP address as with any download.</li>
-<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key and a device label (your computer name and operating system) to Dodo Payments, which issued the key. This lets you see and limit which computers use your license.</li>
+<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key, a device label (your computer name and operating system) and a one-way hash of your computer's identifier to our license server. The server runs on Cloudflare, checks the key with Dodo Payments, which issued it, and returns a signed license for that computer. Our server does not store this data. Dodo Payments keeps the device label so you can see and limit which computers use your license. Cloudflare may log your IP address.</li>
 <li><b>Software update scan (Pro):</b> the app asks the built-in package tools of your system (winget, Windows Update, Homebrew or macOS Software Update) to check for newer versions. Those tools contact their own servers.</li>
 </ul>
 <p>The app has no analytics, no advertising and no tracking.</p>
@@ -48,14 +48,14 @@
 <p>We will update this page if anything changes and show the new date at the top.</p>
 </div>
 <div data-l="vi">
-<h1>Chính sách quyền riêng tư</h1><div class="date">Cập nhật lần cuối: 22/12/2026</div>
+<h1>Chính sách quyền riêng tư</h1><div class="date">Cập nhật lần cuối: 31/12/2026</div>
 <p>PC Cleaner được làm ra để dọn máy tính, không phải để thu thập dữ liệu. Trang này giải thích phần thông tin rất nhỏ mà ứng dụng và website xử lý.</p>
 <h2>Những gì ở lại trên máy anh chị</h2>
 <p>Quét, dọn, phân tích ổ đĩa, tìm file trùng, dọn Registry và gỡ cài đặt đều chạy ngay trên máy. Tên file, nội dung file, danh sách ứng dụng và kết quả quét không bao giờ được gửi ra ngoài.</p>
 <h2>Những gì ứng dụng gửi qua internet</h2>
 <ul>
 <li><b>Kiểm tra bản cập nhật:</b> ứng dụng tải một file nhỏ từ GitHub Releases để xem có bản mới không. GitHub có thể ghi lại địa chỉ IP như với mọi lượt tải.</li>
-<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key và tên thiết bị (tên máy và hệ điều hành) tới Dodo Payments, nơi phát hành key, để anh chị biết và giới hạn những máy đang dùng key.</li>
+<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key, tên thiết bị (tên máy và hệ điều hành) và mã nhận dạng máy đã băm một chiều tới máy chủ giấy phép của chúng tôi. Máy chủ chạy trên Cloudflare, kiểm tra key với Dodo Payments, nơi phát hành key, rồi trả về giấy phép có chữ ký cho máy đó. Máy chủ của chúng tôi không lưu các dữ liệu này. Dodo Payments giữ tên thiết bị để anh chị biết và giới hạn những máy đang dùng key. Cloudflare có thể ghi lại địa chỉ IP.</li>
 <li><b>Quét cập nhật phần mềm (Pro):</b> ứng dụng nhờ công cụ có sẵn của hệ điều hành (winget, Windows Update, Homebrew hoặc macOS Software Update) kiểm tra bản mới. Các công cụ này kết nối tới máy chủ của chính chúng.</li>
 </ul>
 <p>Ứng dụng không có thống kê sử dụng, không quảng cáo, không theo dõi.</p>
