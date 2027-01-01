@@ -5,10 +5,10 @@ window.PAY = {
   api: "",
   // Chỉ để hiển thị. Giá thật nằm ở PRODUCTS trong server/pay-vn/worker.js, đổi giá thì sửa cả hai nơi.
   prices: {
-    pcc_lifetime_1: 399000,
-    pcc_lifetime_3: 749000,
-    pcc_yearly_1: 199000,
-    pcc_yearly_3: 299000,
-    pdf_lifetime_1: 379000,
+    pcc_lifetime_1: 199000,
+    pcc_lifetime_3: 549000,
+    pcc_yearly_1: 99000,
+    pcc_yearly_3: 199000,
+    pdf_lifetime_1: 249000,
   },
 };
