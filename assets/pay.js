@@ -65,8 +65,12 @@
       show("", "Đơn đã hoàn tiền", "Key của đơn này không còn hiệu lực.");
       return true;
     }
-    if (o.received > 0) {
+    if (o.received > 0 && o.discount_expired) {
+      show("order", "Giá giảm đã hết hạn", `Đã nhận ${vnd(o.received)} sau khi hết hạn giữ giá, nên còn thiếu ${vnd(o.due)}. Anh chị quét mã để chuyển nốt, hoặc nhắn chúng tôi để được hoàn tiền.`, "warn");
+    } else if (o.received > 0) {
       show("order", "Còn thiếu một phần", `Đã nhận ${vnd(o.received)}, còn thiếu ${vnd(o.due)}. Quét lại mã này để chuyển nốt.`, "warn");
+    } else if (o.discount_expired) {
+      show("order", "Giá giảm đã hết hạn", "Đơn này quá 24 giờ chưa thanh toán nên trở về giá gốc. Nếu còn mã giảm giá, anh chị đặt đơn mới nhé.", "warn");
     } else {
       show("order", "Quét mã để thanh toán", "Đang chờ tiền về. Key sẽ tự hiện ở đây, thường sau vài giây.", "wait");
     }
@@ -74,6 +78,12 @@
     $("o-name").textContent = o.product_name;
     $("o-cut-row").hidden = !o.discount;
     if (o.discount) $("o-cut").textContent = `${o.discount.code}, giảm ${o.discount.percent}% từ ${vnd(o.discount.full_amount)}`;
+    $("o-until").hidden = !o.discount_until;
+    if (o.discount_until) {
+      const end = new Date(o.discount_until * 1000);
+      const until = `${end.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} ngày ${end.getDate()}/${end.getMonth() + 1}`;
+      $("o-until").textContent = `Giá giảm được giữ đến ${until}. Sau đó đơn trở về giá gốc.`;
+    }
     $("o-amount").textContent = vnd(o.due);
     $("o-memo").textContent = o.memo;
     $("o-bank").textContent = o.bank.name;
@@ -121,7 +131,7 @@
     bad_email: "Email chưa đúng, anh chị kiểm tra lại nhé.",
     bad_discount: "Mã giảm giá không đúng, anh chị kiểm tra lại hoặc để trống nhé.",
     discount_expired: "Mã giảm giá đã hết hạn.",
-    discount_used_up: "Mã giảm giá đã hết lượt dùng.",
+    discount_used_up: "Mã giảm giá đã hết lượt, hoặc đang được giữ cho đơn khác. Anh chị thử lại sau nhé.",
   };
 
   async function start() {
