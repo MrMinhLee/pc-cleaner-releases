@@ -190,6 +190,7 @@ h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;margin
 .pay label{display:block;font-weight:600;margin-bottom:6px}
 .pay input{width:100%;min-height:50px;padding:10px 14px;border:1px solid #8a99b3;border-radius:12px;font:inherit}
 .pay input:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.pay #discount-box{margin-bottom:18px}
 .pay form .btn{width:100%;border:0;cursor:pointer;font:inherit;font-weight:600}.pay form .btn:disabled{opacity:.6}
 .pay #order:not([hidden]){display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;align-items:start}
 .pay .qr{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}.pay .qr svg{display:block;width:100%;height:auto}
