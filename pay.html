@@ -35,6 +35,17 @@
     <p class="hint">Khi mua, anh chị đồng ý với <a id="terms" href="terms.html">điều khoản</a> và <a id="refund" href="refund.html">chính sách hoàn tiền trong 14 ngày</a>.</p>
   </form>
 
+  <form id="find" hidden>
+    <label for="find-email">Email đã dùng khi mua</label>
+    <input id="find-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+    <p class="hint">Không nhớ email thì nhắn cho chúng tôi, kèm mã đơn.</p>
+    <label for="find-code">Mã đơn hoặc nội dung chuyển khoản</label>
+    <input id="find-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="200" placeholder="DGB..." required>
+    <p class="hint">Mở lịch sử giao dịch trong ứng dụng ngân hàng hoặc ví MoMo, tìm khoản đã trả và chép nội dung có chữ DGB.</p>
+    <button class="btn" type="submit">Tìm key</button>
+    <p class="hint">Mua bằng thẻ quốc tế? Xem key ở <a href="https://polar.sh/digibox/portal">trang khách hàng của Polar</a>.</p>
+  </form>
+
   <section id="order" hidden>
     <div class="qr" id="qr"></div>
     <div>
@@ -57,10 +68,11 @@
     <p class="keybox"><b id="d-key"></b><button type="button" data-copy="d-key">Chép key</button></p>
     <p id="d-how"></p>
     <p id="d-expires" hidden></p>
-    <p class="hint">Hãy lưu key lại. Trang này không gửi email, nhưng anh chị có thể mở lại đường link này bất cứ lúc nào để xem key.</p>
+    <p class="hint">Hãy lưu key lại, vì key không được gửi qua email. Khi cần xem lại, mở <a href="pay.html?find">trang tìm lại key</a>, nhập email và mã đơn <b id="d-code"></b> (có trong lịch sử chuyển khoản).</p>
   </section>
 
   <p class="hint" id="help">Cần hỗ trợ: <a href="mailto:contact@digibox.io.vn">contact@digibox.io.vn</a><span id="help-code"></span></p>
+  <p class="hint" id="lost">Đã mua rồi? <a href="pay.html?find">Tìm lại key</a></p>
 </main>
 </body>
 </html>

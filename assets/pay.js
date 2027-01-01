@@ -1,5 +1,6 @@
 // Trang thanh toán bằng mã QR (pay.html).
 //   pay.html?p=<mã gói>   nhập email, tạo đơn
+//   pay.html?find         nhập email và mã đơn để mở lại đơn cũ
 //   pay.html#<mã đơn bí mật>   xem mã QR, chờ tiền về, nhận key. Phần sau dấu # không gửi tới máy chủ web.
 (function () {
   const PAY = window.PAY || {};
@@ -26,7 +27,8 @@
   }
 
   function show(section, title, message, state) {
-    for (const id of ["form", "order", "done"]) $(id).hidden = id !== section;
+    for (const id of ["form", "find", "order", "done"]) $(id).hidden = id !== section;
+    $("lost").hidden = section === "find" || section === "done";
     $("title").textContent = title;
     $("message").textContent = message;
     $("message").className = state || "";
@@ -47,6 +49,7 @@
       show("done", o.amount ? "Đã nhận được tiền" : "Key của anh chị đã sẵn sàng", "Cảm ơn anh chị. Đây là key bản quyền:", "ok");
       const pdf = o.product.startsWith("pdf");
       $("d-name").textContent = o.product_name;
+      $("d-code").textContent = o.code;
       $("d-key").textContent = o.license_key;
       $("d-how").textContent = pdf
         ? "Mở PDF Compressor Pro, vào cửa sổ bản quyền, dán key rồi bấm kích hoạt."
@@ -92,6 +95,27 @@
     if (!finished) timer = setTimeout(() => watch(token), POLL);
   }
 
+  function startFind() {
+    show("find", "Tìm lại key", "Nhập thông tin của đơn đã mua bằng mã QR.");
+    $("find").onsubmit = async (e) => {
+      e.preventDefault();
+      const button = e.target.querySelector("button");
+      button.disabled = true;
+      try {
+        const { token } = await api("/v1/orders/find", { email: $("find-email").value, code: $("find-code").value });
+        last(token);
+        history.replaceState(null, "", `pay.html#${token}`);
+        watch(token);
+      } catch (err) {
+        $("message").textContent = err.message === "order_not_found"
+          ? "Không tìm thấy đơn. Anh chị kiểm tra lại email và mã đơn nhé."
+          : "Chưa tìm được lúc này. Anh chị thử lại sau ít phút nhé.";
+        $("message").className = "warn";
+      }
+      button.disabled = false;
+    };
+  }
+
   const ORDER_ERRORS = {
     bad_email: "Email chưa đúng, anh chị kiểm tra lại nhé.",
     bad_discount: "Mã giảm giá không đúng, anh chị kiểm tra lại hoặc để trống nhé.",
@@ -105,7 +129,9 @@
     const token = TOKEN.exec(location.hash)?.[1];
     if (token) return watch(token);
 
-    const product = new URLSearchParams(location.search).get("p");
+    const query = new URLSearchParams(location.search);
+    if (query.has("find")) return startFind();
+    const product = query.get("p");
     if (!product) {
       const old = last();
       if (old && TOKEN.test("#" + old)) return location.replace("#" + old);
