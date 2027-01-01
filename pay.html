@@ -26,7 +26,7 @@
     <p class="sum"><span id="f-name"></span><b id="f-price"></b></p>
     <label for="email">Email của anh chị</label>
     <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-    <p class="hint">Dùng để tra đơn khi cần hỗ trợ hoặc hoàn tiền.</p>
+    <p class="hint" id="f-mail">Dùng để tra đơn khi cần hỗ trợ hoặc hoàn tiền.</p>
     <div id="discount-box" hidden>
       <label for="discount">Mã giảm giá (nếu có)</label>
       <input id="discount" name="discount" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
@@ -68,7 +68,7 @@
     <p class="keybox"><b id="d-key"></b><button type="button" data-copy="d-key">Chép key</button></p>
     <p id="d-how"></p>
     <p id="d-expires" hidden></p>
-    <p class="hint">Hãy lưu key lại, vì key không được gửi qua email. Khi cần xem lại, mở <a href="pay.html?find">trang tìm lại key</a>, nhập email và mã đơn <b id="d-code"></b> (có trong lịch sử chuyển khoản).</p>
+    <p class="hint"><span id="d-mail">Hãy lưu key lại, vì key không được gửi qua email.</span> Khi cần xem lại, mở <a href="pay.html?find">trang tìm lại key</a>, nhập email và mã đơn <b id="d-code"></b> (có trong lịch sử chuyển khoản).</p>
   </section>
 
   <p class="hint" id="help">Cần hỗ trợ: <a href="mailto:contact@digibox.io.vn">contact@digibox.io.vn</a><span id="help-code"></span></p>

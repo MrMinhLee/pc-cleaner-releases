@@ -49,6 +49,7 @@
       show("done", o.amount ? "Đã nhận được tiền" : "Key của anh chị đã sẵn sàng", "Cảm ơn anh chị. Đây là key bản quyền:", "ok");
       const pdf = o.product.startsWith("pdf");
       $("d-name").textContent = o.product_name;
+      if (o.mail) $("d-mail").textContent = `Key cũng được gửi tới ${o.email}. Nếu chưa thấy, anh chị xem cả hộp thư rác.`;
       $("d-code").textContent = o.code;
       $("d-key").textContent = o.license_key;
       $("d-how").textContent = pdf
@@ -146,6 +147,7 @@
     if (!info) return show("", "Không có gói này", "Anh chị chọn lại gói ở trang sản phẩm nhé.");
     $("f-name").textContent = info.name;
     $("f-price").textContent = vnd(info.amount);
+    if (info.mail) $("f-mail").textContent = "Key sẽ được gửi tới email này, anh chị kiểm tra kỹ nhé.";
     $("discount-box").hidden = !info.discount;
     if (product.startsWith("pdf")) {
       $("terms").href = "pdf/legal.html#terms";
