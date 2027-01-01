@@ -27,6 +27,10 @@
     <label for="email">Email của anh chị</label>
     <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
     <p class="hint">Dùng để tra đơn khi cần hỗ trợ hoặc hoàn tiền.</p>
+    <div id="discount-box" hidden>
+      <label for="discount">Mã giảm giá (nếu có)</label>
+      <input id="discount" name="discount" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+    </div>
     <button class="btn" type="submit">Tạo mã QR</button>
     <p class="hint">Khi mua, anh chị đồng ý với <a id="terms" href="terms.html">điều khoản</a> và <a id="refund" href="refund.html">chính sách hoàn tiền trong 14 ngày</a>.</p>
   </form>
@@ -37,6 +41,7 @@
       <p>Mở ứng dụng ngân hàng hoặc ví MoMo, quét mã rồi xác nhận. Số tiền và nội dung đã điền sẵn.</p>
       <dl>
         <div><dt>Sản phẩm</dt><dd id="o-name"></dd></div>
+        <div id="o-cut-row" hidden><dt>Giảm giá</dt><dd id="o-cut"></dd></div>
         <div><dt>Số tiền</dt><dd><b id="o-amount"></b><button type="button" data-copy="o-amount">Chép</button></dd></div>
         <div><dt>Nội dung</dt><dd><b id="o-memo"></b><button type="button" data-copy="o-memo">Chép</button></dd></div>
         <div><dt>Ngân hàng</dt><dd id="o-bank"></dd></div>

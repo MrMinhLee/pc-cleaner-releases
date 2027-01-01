@@ -44,7 +44,7 @@
   function render(o) {
     $("help-code").textContent = `, ghi kèm mã đơn ${o.code}.`;
     if (o.status === "paid") {
-      show("done", "Đã nhận được tiền", "Cảm ơn anh chị. Đây là key bản quyền:", "ok");
+      show("done", o.amount ? "Đã nhận được tiền" : "Key của anh chị đã sẵn sàng", "Cảm ơn anh chị. Đây là key bản quyền:", "ok");
       const pdf = o.product.startsWith("pdf");
       $("d-name").textContent = o.product_name;
       $("d-key").textContent = o.license_key;
@@ -68,6 +68,8 @@
     }
     drawQr(o.qr);
     $("o-name").textContent = o.product_name;
+    $("o-cut-row").hidden = !o.discount;
+    if (o.discount) $("o-cut").textContent = `${o.discount.code}, giảm ${o.discount.percent}% từ ${vnd(o.discount.full_amount)}`;
     $("o-amount").textContent = vnd(o.due);
     $("o-memo").textContent = o.memo;
     $("o-bank").textContent = o.bank.name;
@@ -90,6 +92,13 @@
     if (!finished) timer = setTimeout(() => watch(token), POLL);
   }
 
+  const ORDER_ERRORS = {
+    bad_email: "Email chưa đúng, anh chị kiểm tra lại nhé.",
+    bad_discount: "Mã giảm giá không đúng, anh chị kiểm tra lại hoặc để trống nhé.",
+    discount_expired: "Mã giảm giá đã hết hạn.",
+    discount_used_up: "Mã giảm giá đã hết lượt dùng.",
+  };
+
   async function start() {
     clearTimeout(timer);
     if (!PAY.api) return show("", "Thanh toán bằng mã QR", "Cách thanh toán này chưa mở.");
@@ -111,6 +120,7 @@
     if (!info) return show("", "Không có gói này", "Anh chị chọn lại gói ở trang sản phẩm nhé.");
     $("f-name").textContent = info.name;
     $("f-price").textContent = vnd(info.amount);
+    $("discount-box").hidden = !info.discount;
     if (product.startsWith("pdf")) {
       $("terms").href = "pdf/legal.html#terms";
       $("refund").href = "pdf/legal.html#refund";
@@ -121,13 +131,13 @@
       const button = e.target.querySelector("button");
       button.disabled = true;
       try {
-        const o = await api("/v1/orders", { product, email: $("email").value });
+        const o = await api("/v1/orders", { product, email: $("email").value, discount: $("discount").value.trim() });
         last(o.token);
         // Đổi địa chỉ để tải lại trang vẫn thấy đơn này, không tạo đơn mới.
         history.replaceState(null, "", `pay.html#${o.token}`);
         watch(o.token);
       } catch (err) {
-        $("message").textContent = err.message === "bad_email" ? "Email chưa đúng, anh chị kiểm tra lại nhé." : "Chưa tạo được đơn. Anh chị thử lại nhé.";
+        $("message").textContent = ORDER_ERRORS[err.message] || "Chưa tạo được đơn. Anh chị thử lại nhé.";
         $("message").className = "warn";
       }
       button.disabled = false;
