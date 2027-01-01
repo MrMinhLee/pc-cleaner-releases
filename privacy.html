@@ -36,7 +36,7 @@
 <h2>What the app sends over the internet</h2>
 <ul>
 <li><b>App update check:</b> the app downloads a small file from GitHub Releases to see if a new version exists. GitHub may log your IP address as with any download.</li>
-<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key and a device label (your computer name and operating system) to the license service that handles the key: the one run by our payment provider, or our own order server for keys starting with VN-. This lets you see and limit which computers use your license.</li>
+<li><b>Pro license:</b> when you activate or verify a key, the app sends the license key, a device label (your computer name and operating system) and a one-way hash of your computer's identifier to our license server on Cloudflare. The server checks the key with the service that issued it (our payment provider, or our own order server for keys starting with VN-) and returns a signed license for that computer. The license server does not store this data. The service that issued the key keeps the device label so you can see and limit which computers use your license. Cloudflare may log your IP address.</li>
 <li><b>Software update scan (Pro):</b> the app asks the built-in package tools of your system (winget, Windows Update, Homebrew or macOS Software Update) to check for newer versions. Those tools contact their own servers.</li>
 </ul>
 <p>The app has no analytics, no advertising and no tracking.</p>
@@ -58,7 +58,7 @@
 <h2>Những gì ứng dụng gửi qua internet</h2>
 <ul>
 <li><b>Kiểm tra bản cập nhật:</b> ứng dụng tải một file nhỏ từ GitHub Releases để xem có bản mới không. GitHub có thể ghi lại địa chỉ IP như với mọi lượt tải.</li>
-<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key và tên thiết bị (tên máy và hệ điều hành) tới dịch vụ giấy phép xử lý key đó (của đơn vị thanh toán, hoặc máy chủ đơn hàng của chúng tôi với key bắt đầu bằng VN-), để anh chị biết và giới hạn những máy đang dùng key.</li>
+<li><b>Key bản Pro:</b> khi kích hoạt hoặc xác minh key, ứng dụng gửi key, tên thiết bị (tên máy và hệ điều hành) và mã nhận dạng máy đã băm một chiều tới máy chủ giấy phép của chúng tôi trên Cloudflare. Máy chủ này kiểm tra key với nơi phát hành (đơn vị thanh toán, hoặc máy chủ đơn hàng của chúng tôi với key bắt đầu bằng VN-) rồi trả về giấy phép có chữ ký cho máy đó. Máy chủ giấy phép không lưu các dữ liệu này. Nơi phát hành key giữ tên thiết bị để anh chị biết và giới hạn những máy đang dùng key. Cloudflare có thể ghi lại địa chỉ IP.</li>
 <li><b>Quét cập nhật phần mềm (Pro):</b> ứng dụng nhờ công cụ có sẵn của hệ điều hành (winget, Windows Update, Homebrew hoặc macOS Software Update) kiểm tra bản mới. Các công cụ này kết nối tới máy chủ của chính chúng.</li>
 </ul>
 <p>Ứng dụng không có thống kê sử dụng, không quảng cáo, không theo dõi.</p>
