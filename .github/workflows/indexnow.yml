@@ -1,0 +1,32 @@
+# Tells Bing and other IndexNow search engines which pages changed, after GitHub Pages has published them.
+# The key is public by design: the same value is served at https://digibox.io.vn/97e5aeba800044ae9990e076d7fd86c8.txt
+name: IndexNow
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Send changed pages
+        env:
+          KEY: 97e5aeba800044ae9990e076d7fd86c8
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' > all.txt
+          if [ "$ALL" = true ]; then
+            cp all.txt urls.txt
+          else
+            git diff --name-only --diff-filter=AM HEAD^ HEAD -- '*.html' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://digibox.io.vn/#' > changed.txt
+            grep -Fxf changed.txt all.txt > urls.txt || true
+          fi
+          [ -s urls.txt ] || { echo "No public page changed"; exit 0; }
+          cat urls.txt
+          jq -Rn --arg key "$KEY" '{host: "digibox.io.vn", key: $key, urlList: [inputs]}' urls.txt > body.json
+          curl -sS --fail-with-body -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow

@@ -1,0 +1,30 @@
+<!-- lang: vi | product: pcc | date: 2027-01-02
+title: Ổ C bị đầy: cách dọn an toàn trên Windows 10 và 11
+desc: Ổ C báo đỏ thì xoá gì trước? Các bước dọn file tạm, Windows.old, thư mục Downloads và tìm thứ chiếm chỗ, làm được ngay bằng công cụ có sẵn. -->
+<p>Khi ổ C gần đầy, Windows không còn chỗ cho bản cập nhật và file tạm, máy bắt đầu chậm hoặc báo lỗi. Hãy làm theo thứ tự dưới đây: việc an toàn và được nhiều chỗ nhất làm trước.</p>
+<h2>1. Dùng công cụ dọn có sẵn của Windows</h2>
+<p>Trên Windows 11, mở <b>Cài đặt (Settings) → Hệ thống (System) → Lưu trữ (Storage) → Đề xuất dọn dẹp (Cleanup recommendations)</b>. Windows liệt kê file tạm, file lớn lâu không mở và ứng dụng không dùng. Chọn từng nhóm rồi bấm nút dọn.</p>
+<p>Trên Windows 10, cũng vào <b>Lưu trữ (Storage)</b> rồi chọn <b>File tạm thời (Temporary files)</b>.</p>
+<p>Ở cả hai màn hình, hãy xem kỹ dòng <b>Downloads</b>. Đó là file anh chị tự tải về, không phải rác.</p>
+<h2>2. Kiểm tra bản Windows cũ</h2>
+<p>Nếu máy vừa nâng cấp Windows, bản cũ có thể còn nằm trong thư mục <code>Windows.old</code> và chiếm nhiều GB. Windows tự xoá nó sau khoảng 10 ngày. Xoá sớm cũng được, nhưng khi đó không quay lại bản Windows trước được nữa.</p>
+<h2>3. Dọn Thùng rác và thư mục Downloads</h2>
+<p>File đã xoá vẫn chiếm chỗ cho đến khi làm trống Thùng rác. Trong Downloads, sắp xếp theo kích thước: bộ cài <code>.exe</code>, <code>.iso</code> và file nén đã giải ra thường là thứ xoá được đầu tiên.</p>
+<h2>4. Tìm xem thứ gì chiếm chỗ</h2>
+<p>Dọn file tạm mà ổ vẫn đầy thì nguyên nhân nằm ở nơi khác: video, ảnh, bản sao lưu điện thoại, dữ liệu Zalo hoặc một ứng dụng. Lúc này cần nhìn cả ổ đĩa thay vì đoán. Mục <b>Ổ đĩa</b> của <a href="../?lang=vi#pc-cleaner">PC Cleaner</a> vẽ bản đồ dung lượng, ô càng lớn càng chiếm nhiều chỗ, và liệt kê các file lớn nhất. Phần này miễn phí.</p>
+<div class="shot"><img loading="lazy" src="../assets/img/disk-vi.webp" alt="Bản đồ dung lượng ổ đĩa trong PC Cleaner" width="1600" height="1013"></div>
+<h2>5. Chuyển file lớn sang chỗ khác</h2>
+<ul>
+<li>Chép ảnh và video sang ổ D hoặc ổ cứng ngoài. Mở thử vài file ở nơi mới rồi mới xoá bản cũ.</li>
+<li>Nếu dùng OneDrive, bấm chuột phải vào thư mục và chọn <b>Giải phóng dung lượng (Free up space)</b>. File vẫn ở trên mạng và tải lại khi mở.</li>
+</ul>
+<h2>6. Tắt ngủ đông nếu không dùng</h2>
+<p>File <code>hiberfil.sys</code> phục vụ chế độ ngủ đông và có thể nặng vài GB. Mở Command Prompt bằng quyền quản trị và chạy <code>powercfg /h off</code>. Lệnh này tắt luôn khởi động nhanh (Fast Startup). Muốn bật lại thì chạy <code>powercfg /h on</code>.</p>
+<h2>Những thứ không nên tự xoá</h2>
+<ul>
+<li><code>C:\Windows\WinSxS</code> và <code>System32</code>: xoá tay có thể làm hỏng Windows.</li>
+<li>Thư mục trong <code>Program Files</code>: hãy gỡ ứng dụng bằng trình gỡ cài đặt.</li>
+<li>File lạ trong <code>AppData</code>: nhiều ứng dụng giữ dữ liệu của anh chị ở đây, không chỉ có cache.</li>
+</ul>
+<h2>Làm nhanh hơn bằng một lần quét</h2>
+<p>PC Cleaner quét file tạm, cache trình duyệt (có cả Cốc Cốc), phần thừa của Windows Update và Thùng rác trong một lượt. Phần mềm cho xem từng mục trước khi dọn, và giữ file đã dọn 7 ngày để hoàn tác nếu đổi ý. Nó không đụng tới Documents, Desktop, Pictures và Downloads khi dọn rác.</p>

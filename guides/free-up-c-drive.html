@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-fixed-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to free up space on a full C drive, safely – DigiBox</title>
+  <meta name="description" content="What to delete first when your C drive is full on Windows 10 or 11, which folders to leave alone, and how to find what is really taking up space.">
+  <link rel="canonical" href="https://digibox.io.vn/guides/free-up-c-drive.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DigiBox">
+  <meta property="og:title" content="How to free up space on a full C drive, safely">
+  <meta property="og:description" content="What to delete first when your C drive is full on Windows 10 or 11, which folders to leave alone, and how to find what is really taking up space.">
+  <meta property="og:url" content="https://digibox.io.vn/guides/free-up-c-drive.html">
+  <meta property="og:image" content="https://digibox.io.vn/assets/og/pc-cleaner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to free up space on a full C drive, safely", "description": "What to delete first when your C drive is full on Windows 10 or 11, which folders to leave alone, and how to find what is really taking up space.", "inLanguage": "en", "datePublished": "2027-01-02", "image": "https://digibox.io.vn/assets/og/pc-cleaner.png", "mainEntityOfPage": "https://digibox.io.vn/guides/free-up-c-drive.html", "author": {"@type": "Organization", "name": "DigiBox", "url": "https://digibox.io.vn/"}, "publisher": {"@type": "Organization", "name": "DigiBox", "url": "https://digibox.io.vn/"}}</script>
+  <link rel="icon" href="../assets/img/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/config.js"></script>
+  <script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../?lang=en"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd02e" d="M17 2 31 9.5 17 17 3 9.5z"/><path fill="#0d53e0" d="M3 9.5 17 17v15L3 24.5z"/><path fill="#5b93ff" d="M31 9.5 17 17v15l14-7.5z"/></svg>DigiBox</a>
+    <nav class="links" aria-label="Main">
+      <a href="../?lang=en#pc-cleaner">PC Cleaner</a>
+      <a href="../pdf/?lang=en">PDF Compressor Pro</a>
+      <a href="../vigo/?lang=en">ViGo</a>
+      <a href="./" aria-current="page">Guides</a>
+      <a href="../contact.html?lang=en">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docs"><aside class="more"><b>Guides</b><a href="free-up-c-drive.html" aria-current=page>How to free up space on a full C drive, safely</a><a href="compress-scanned-pdf-offline.html">How to compress a scanned PDF offline for email</a></aside><article class="doc guide">
+<h1>How to free up space on a full C drive, safely</h1><div class="date">Updated: 2027-01-02</div>
+<p>When the C drive is nearly full, Windows runs out of room for updates and temporary files, and the PC slows down. Work through these steps in order: the safest and most useful ones come first.</p>
+<h2>1. Use the cleanup built into Windows</h2>
+<p>On Windows 11, open <b>Settings → System → Storage → Cleanup recommendations</b>. Review temporary files, large unused files and unused apps, then clean each group. On Windows 10, open <b>Storage</b> and choose <b>Temporary files</b>.</p>
+<p>Look twice at the <b>Downloads</b> line. Those are files you saved yourself, not junk.</p>
+<h2>2. Check for an old copy of Windows</h2>
+<p>After a Windows upgrade, the previous version may stay in <code>Windows.old</code> and take up many gigabytes. Windows removes it after about 10 days. You can remove it sooner, but then you can't go back to the earlier version.</p>
+<h2>3. Empty the Recycle Bin and sort Downloads</h2>
+<p>Deleted files still use space until the Recycle Bin is emptied. In Downloads, sort by size. Old <code>.exe</code> and <code>.iso</code> installers are usually the first to go.</p>
+<h2>4. Find out what is using the space</h2>
+<p>If the drive is still full, the cause is somewhere else: videos, phone backups or one large app. Look at the whole drive instead of guessing. The <b>Disk</b> page in <a href="../?lang=en#pc-cleaner">PC Cleaner</a> draws a map where bigger boxes use more space, and lists your largest files. It is part of the free version.</p>
+<div class="shot"><img loading="lazy" src="../assets/img/disk-en.webp" alt="Disk usage map in PC Cleaner" width="1600" height="1013"></div>
+<h2>5. Move large files elsewhere</h2>
+<p>Copy photos and videos to another drive, open a few to check them, then delete the originals. With OneDrive, right-click a folder and choose <b>Free up space</b> to keep files online only.</p>
+<h2>6. Turn off hibernation if you never use it</h2>
+<p>The <code>hiberfil.sys</code> file can take several gigabytes. Run <code>powercfg /h off</code> in Command Prompt as administrator. This also turns off Fast Startup. Run <code>powercfg /h on</code> to bring both back.</p>
+<h2>What not to delete by hand</h2>
+<ul>
+<li><code>C:\Windows\WinSxS</code> and <code>System32</code>: removing files here can break Windows.</li>
+<li>Folders in <code>Program Files</code>: uninstall the app instead.</li>
+<li>Unknown folders in <code>AppData</code>: many apps keep your data there, not only cache.</li>
+</ul>
+<h2>Do most of it in one scan</h2>
+<p>PC Cleaner checks temporary files, browser caches, Windows Update leftovers and the Recycle Bin in one pass. You see every item before cleaning, and cleaned files are kept for 7 days so you can undo. It never touches Documents, Desktop, Pictures or Downloads during a junk clean.</p>
+</article></div>
+<section class="close"><div class="wrap"><div><h2>Get PC Cleaner free</h2><p>Review every item before cleaning, undo for 7 days. Windows and Mac.</p></div><a class="btn sun" data-download href="#">Download free</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div class="end"><span>© <span id="year"></span> DigiBox · PC Cleaner · PDF Compressor Pro · ViGo</span><a href="mailto:contact@digibox.io.vn">contact@digibox.io.vn</a></div></div></footer>
+</body>
+</html>

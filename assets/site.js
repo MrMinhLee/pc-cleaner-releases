@@ -6,12 +6,15 @@
     try { return v === undefined ? window[area].getItem(k) : window[area].setItem(k, v); } catch (e) { return null; }
   };
   const saved = store("localStorage", KEY);
-  const lang = saved || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
+  // Guides have one language only (data-fixed-lang). Shared links can pick one with ?lang=vi or ?lang=en.
+  const fixed = document.documentElement.dataset.fixedLang;
+  const asked = (/[?&]lang=(vi|en)\b/.exec(location.search) || [])[1];
+  const lang = fixed || asked || saved || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
   document.documentElement.lang = lang;
 
   function applyLang(l) {
     document.documentElement.lang = l;
-    store("localStorage", KEY, l);
+    if (!fixed) store("localStorage", KEY, l);
     document.querySelectorAll("img[data-src-en]").forEach((img) => {
       img.src = img.dataset["src" + (l === "vi" ? "Vi" : "En")];
     });
